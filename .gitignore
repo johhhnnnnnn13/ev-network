@@ -1,0 +1,10 @@
+.env
+**/application-local.properties
+**/target/
+**/node_modules/
+**/dist/
+*.log
+.idea/
+.vscode/
+.github/modernize/
+.DS_Store
