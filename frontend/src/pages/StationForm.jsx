@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
-import { ErrorNotice, Loading } from "../shared";
+import { ErrorNotice, Loading, pretty, STATUSES } from "../shared";
 export default function StationForm() {
   const { id } = useParams(),
     navigate = useNavigate(),
@@ -14,6 +14,7 @@ export default function StationForm() {
       powerKw: "",
       latitude: "",
       longitude: "",
+      status: "AVAILABLE",
     }),
     [lookups, setLookups] = useState(null),
     [loading, setLoading] = useState(true),
@@ -39,6 +40,7 @@ export default function StationForm() {
             powerKw: s.powerKw,
             latitude: s.latitude,
             longitude: s.longitude,
+            status: s.status,
           });
         setLoading(false);
       })
@@ -66,6 +68,7 @@ export default function StationForm() {
         f[key] = `Required; maximum ${max} characters`;
     if (!lookups?.connectors.some((x) => x.value === values.connectorType))
       f.connectorType = "Choose an existing connector type";
+    if (!STATUSES.includes(values.status)) f.status = "Choose a valid status";
     for (const [key, min, max, places] of [
       ["powerKw", 1, 400, 2],
       ["latitude", -90, 90, 8],
@@ -185,6 +188,23 @@ export default function StationForm() {
                 </select>
                 {fields.connectorType && (
                   <small className="field-error">{fields.connectorType}</small>
+                )}
+              </label>
+              <label>
+                Status
+                <select
+                  aria-label="Status"
+                  value={values.status}
+                  aria-invalid={!!fields.status}
+                  onChange={(e) => change("status", e.target.value)}
+                >
+                  <option value="">Choose status</option>
+                  {STATUSES.map((status) => (
+                    <option key={status} value={status}>{pretty(status)}</option>
+                  ))}
+                </select>
+                {fields.status && (
+                  <small className="field-error">{fields.status}</small>
                 )}
               </label>
               {field("powerKw", "Power (kW)", {

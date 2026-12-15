@@ -109,15 +109,16 @@ public class StationRepository {
 
   public void create(Input s) {
     jdbc.update(
-        "INSERT INTO stations(station_id,name,operator,connector_type,power_kw,latitude,longitude)"
-            + " VALUES(:id,:name,:operator,:connector,:power,:lat,:lon)",
+        "INSERT INTO stations(station_id,name,operator,connector_type,power_kw,latitude,longitude,status)"
+            + " VALUES(:id,:name,:operator,:connector,:power,:lat,:lon,:status)",
         params(s));
   }
 
   public void update(Input s) {
     jdbc.update(
         "UPDATE stations SET"
-            + " name=:name,operator=:operator,connector_type=:connector,power_kw=:power,latitude=:lat,longitude=:lon"
+            + " name=:name,operator=:operator,connector_type=:connector,power_kw=:power,latitude=:lat,longitude=:lon,status=:status,"
+            + "status_changed_at=CASE WHEN status<>:status THEN CURRENT_TIMESTAMP ELSE status_changed_at END"
             + " WHERE station_id=:id",
         params(s));
   }
@@ -153,6 +154,7 @@ public class StationRepository {
         .addValue("connector", s.connectorType())
         .addValue("power", s.powerKw())
         .addValue("lat", s.latitude())
-        .addValue("lon", s.longitude());
+        .addValue("lon", s.longitude())
+        .addValue("status", s.status().name());
   }
 }

@@ -36,7 +36,8 @@ public final class StationDtos {
       @NotNull @DecimalMin("-90") @DecimalMax("90") @Digits(integer = 3, fraction = 8)
           BigDecimal latitude,
       @NotNull @DecimalMin("-180") @DecimalMax("180") @Digits(integer = 3, fraction = 8)
-          BigDecimal longitude) {}
+          BigDecimal longitude,
+      @NotNull Status status) {}
 
   public record StatusInput(@NotNull Status status) {}
 
